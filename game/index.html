@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfall — a maze you map by walking it</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='17' r='9' fill='%23ffc857'/%3E%3Crect x='12' y='3' width='8' height='5' rx='2' fill='%236e532f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="frame">
+  <header id="hud">
+    <div id="brand">
+      <span id="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Lanternfall</h1>
+        <p id="level-name">Level 1 · The Sunken Steps</p>
+      </div>
+    </div>
+    <div class="stat"><label>Time</label><strong id="stat-time">0:00.0</strong></div>
+    <div class="stat"><label>Steps</label><strong id="stat-steps">0</strong></div>
+    <div class="stat wide">
+      <label>Lantern oil</label>
+      <div id="oil-track"><div id="oil-fill"></div></div>
+    </div>
+    <div class="stat"><label>Brass keys</label><strong id="stat-keys">0</strong></div>
+    <div class="stat"><label>Flares · Space</label><strong id="stat-flares">1</strong></div>
+    <div class="stat"><label>Star shards</label><strong id="stat-shards">0/3</strong></div>
+  </header>
+
+  <main id="stage">
+    <section id="playfield">
+      <canvas id="game" width="880" height="520" aria-label="Lanternfall maze"></canvas>
+      <div id="overlay"></div>
+      <div id="toast" role="status"></div>
+    </section>
+
+    <aside id="side">
+      <h2>Explorer's map</h2>
+      <p class="side-note">Blank parchment fills in as you walk. The gold diamond is the way out.</p>
+      <canvas id="minimap" width="264" height="188" aria-label="Map that fills as you explore"></canvas>
+      <div id="map-progress">
+        <span id="map-percent">Mapped 0%</span>
+        <div id="map-track"><div id="map-fill"></div></div>
+      </div>
+      <ul id="legend">
+        <li><span class="dot dot-you"></span>You, with the lantern</li>
+        <li><span class="dot dot-exit"></span>Exit gate — reach it</li>
+        <li><span class="dot dot-key"></span>Brass key / locked gate</li>
+        <li><span class="dot dot-oil"></span>Oil flask — refills the lantern</li>
+        <li><span class="dot dot-wisp"></span>Gloom wisp — it drinks your oil</li>
+      </ul>
+      <div id="controls">
+        <h3>How to play</h3>
+        <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows to walk. Hold the mouse to steer toward the pointer.</p>
+        <p><kbd>Space</kbd> burns a flare: a wide reveal for the map. <kbd>P</kbd> pause · <kbd>R</kbd> restart level · <kbd>M</kbd> mute.</p>
+        <p>Oil burns down as you wander, so a wrong turn costs light. Dead ends hide keys, oil and star shards.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer id="message-bar">
+    <span id="objective">Find the gold exit gate before your lantern dies.</span>
+    <span id="score-line">Score 0</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
